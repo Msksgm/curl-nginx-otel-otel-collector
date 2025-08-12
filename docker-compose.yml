@@ -1,0 +1,26 @@
+services:
+  otel-collector:
+    image: otel/opentelemetry-collector:0.103.1
+    volumes:
+      - type: bind
+        source: ${PWD}/otelcol/config.yaml
+        target: /etc/otelcol/config.yaml
+    restart: unless-stopped
+
+  backend:
+    image: kennethreitz/httpbin
+    expose:
+      - "80"
+
+  nginx:
+    build: ./nginx
+    depends_on:
+      - otel-collector
+      - backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - type: bind
+        source: ${PWD}/nginx/nginx.conf
+        target: /etc/nginx/nginx.conf
+    restart: unless-stopped
