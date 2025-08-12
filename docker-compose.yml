@@ -13,7 +13,7 @@ services:
       - "80"
 
   nginx:
-    build: ./nginx
+    image: nginx:1.27-bookworm-otel
     depends_on:
       - otel-collector
       - backend
