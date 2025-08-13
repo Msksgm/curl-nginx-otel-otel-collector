@@ -7,16 +7,10 @@ services:
         target: /etc/otelcol/config.yaml
     restart: unless-stopped
 
-  backend:
-    image: kennethreitz/httpbin
-    expose:
-      - "80"
-
   nginx:
     image: nginx:1.27-bookworm-otel
     depends_on:
       - otel-collector
-      - backend
     ports:
       - "8080:8080"
     volumes:
